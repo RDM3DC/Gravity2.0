@@ -1,0 +1,14 @@
+const test=require('node:test'),assert=require('node:assert/strict'),F=require('./spacetime');
+const a=.9,r=7.848,t=1.1,near=(x,y,tol=1e-12)=>assert.ok(Math.abs(x-y)<=tol*Math.max(1,Math.abs(y)),`${x} vs ${y}`);
+test('reference identity',()=>F.encode(0,r,t).forEach(x=>near(x,0)));
+test('common domain',()=>{assert.throws(()=>F.encode(a,2,t));assert.throws(()=>F.encode(1,r,t));assert.throws(()=>F.encode(a,r,0))});
+test('ADM exact metric',()=>assert.ok(F.err(F.ordinary(F.adm(a,r,t)),F.direct(a,r,t))<1e-14));
+test('extended exact metric',()=>assert.ok(F.err(F.extended(a,r,t),F.direct(a,r,t))<1e-14));
+test('spin parity',()=>{let x=F.encode(a,r,t),y=F.encode(-a,r,t);x.forEach((v,i)=>near(v,i===1?-y[i]:y[i]));assert.ok(x[1]<0)});
+test('shift omission loses spin',()=>{let x=F.encode(a,r,t),y=F.encode(-a,r,t);x[1]=y[1]=0;assert.deepEqual(F.ordinary(F.decode(x,r,t)),F.ordinary(F.decode(y,r,t)))});
+test('null cone',()=>{let f=F.read(a,r,t),[tt,tp,,,pp]=f.metric;for(let w of [f.nullPlus,f.nullMinus])near(tt+2*tp*w+pp*w*w,0)});
+test('spin reverses light cones',()=>{let x=F.read(a,r,t),y=F.read(-a,r,t);near(x.nullPlus,-y.nullMinus);near(x.omega,-y.omega)});
+test('determinant',()=>{let f=F.read(a,r,t),S=r*r+a*a*Math.cos(t)**2;near(f.det,-S*S*Math.sin(t)**2)});
+test('Lorentz signature',()=>{let [tt,tp,R,T,P]=F.extended(a,r,t);assert.ok(R>0&&T>0&&P>0&&tt*P-tp*tp<0)});
+test('round trip',()=>{let x=F.adm(a,r,t),y=F.decode(F.encode(a,r,t),r,t);assert.ok(F.err(x,y)<1e-14)});
+test('full grid agreement',()=>{for(let a of [-.998,-.9,-.5,0,.5,.9,.998])for(let r of [2.001,2.01,2.1,3,7.848,20,100])for(let t of [.05,.4,1.1,Math.PI/2,2.9])assert.ok(F.err(F.extended(a,r,t),F.direct(a,r,t))<1e-12)});
