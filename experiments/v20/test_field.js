@@ -1,0 +1,17 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),F=require('./field');const G=6.6743e-11,C=299792458;
+const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const m=F.demo();
+test('364 samples and 128 signed voxels',()=>{assert.equal(m.points.length,364);assert.equal(m.sources.length,128)});
+test('mass conservation and 3.525 Mt',()=>{for(let p of [0,.1,.5,1]){let [a,b]=F.ledger(m,p);near(a,b)}near(F.ledger(m,1)[0],3.525e9)});
+test('zero initial field',()=>assert.deepEqual(F.evaluate(m,0)[0],[0,0,0]));
+test('point mass analytic',()=>{let v=F.field([0,0,10],[0,0,20],[[0,0,0,1e9]]);near(v[0],-G*1e9/100*1e8);near(v[1],-G*1e9*(.1-.05)/C**2*1e20);near(v[2],2*G*1e9/1000*1e9)});
+test('clock reference zero',()=>near(F.field(m.reference,m.reference,F.cells(m,1))[1],0));
+test('signed superposition',()=>assert.deepEqual(F.field([1,2,3],[4,5,6],[[0,0,0,1e9],[0,0,0,-1e9]]),[0,0,0]));
+test('singularity masked',()=>assert.equal(F.field([0,0,0],[4,5,6],[[0,0,0,1e9]]),null));
+test('pin-hole projects target center and rejects behind',()=>{let p=F.pose([0,-100,10],[0,0,10],1.5);near(p([0,0,10])[0],.5);near(p([0,0,10])[1],.5);assert.equal(p([0,-200,10]),null)});
+const cam=F.pose([400,-1400,480],[300,0,100],16/9);const pts=[[-200,-150,0],[750,-100,0],[0,200,70],[500,200,200],[100,-100,320],[800,150,80],[-200,100,300],[650,-200,250],[300,200,10],[250,-100,180]];const anchors=pts.map(world=>({world,uv:cam(world).slice(0,2)}));
+test('survey calibration held-out projection',()=>{let c=F.calibrate(anchors,1920,1080);assert.ok(c.checkRms<1e-6);assert.ok(c.fitRms<1e-6)});
+test('coplanar targets rejected',()=>{assert.throws(()=>F.calibrate(pts.map(p=>{let world=[p[0],p[1],0];return {world,uv:cam(world).slice(0,2)}}),1920,1080),/Degenerate/)});
+test('held-out target error is not fitted away',()=>{let a=structuredClone(anchors);a.at(-1).uv[0]+=.01;near(F.calibrate(a,1920,1080).checkRms,19.2/Math.sqrt(2),1e-6)});
+test('model validation',()=>{let a=F.parseModel(JSON.stringify(m));assert.equal(a.demo,false);assert.throws(()=>F.parseModel('{}'));assert.throws(()=>F.parseModel(JSON.stringify({...m,sources:[{...m.sources[0],density:-1}]})))});
+test('v19 grid exact numerical agreement',()=>{let r=require('../v19/results.json'),f=F.evaluate(m,1);for(let i=0;i<f.length;i++){let a=r.fields.at(-1)[i];near(f[i][0],a[1],1e-9);near(f[i][1],a[0]*1e20,1e-9);near(f[i][2],a[2],1e-9)}});
