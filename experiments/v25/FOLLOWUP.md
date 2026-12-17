@@ -1,0 +1,2 @@
+# Post-observation optimization
+Original v25 protocol and results preserved. Only change: unroll five-component interpolation loop, same arithmetic, same allocations/cache, same region bound. Compare all original arms plus unrolled arm on all six original workloads, same protocol and 11 batches. This is an exploratory implementation optimization, not a fresh blind confirmation. Target remains at least 10% faster than best exact baseline on original bracket and <=10% abrupt overhead versus exact LRU. No retuning tolerance or selection of workloads.
