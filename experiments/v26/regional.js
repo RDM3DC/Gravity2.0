@@ -1,0 +1,13 @@
+const {certificate}=require('../v25/region');
+const {direct}=require('../v23/spacetime');
+const TOL=1e-7;
+function setup(nr=1000,nt=1000){const r=Float64Array.from({length:nr},(_,i)=>2.01*Math.pow(40/2.01,i/(nr-1))),t=Float64Array.from({length:nt},(_,j)=>.08+(Math.PI-.16)*j/(nt-1));return {nr,nt,r,t,r2:r.map(x=>x*x),d:r.map(x=>2*x),d0:r.map(x=>x*x-2*x),s:t.map(x=>Math.sin(x)**2),q:t.map(x=>Math.cos(x)**2)}}
+function exact(p,a,v,i0,i1){const {nt,r2,d,d0,s,q}=p,A=a*a;for(let i=i0;i<i1;i++){let k=i*nt*5;const R=r2[i],D=d0[i]+A,b=d[i];for(let j=0;j<nt;j++,k+=5){const S=R+A*q[j],f=b/S,u=s[j];v[k]=-1+f;v[k+1]=-a*u*f;v[k+2]=S/D;v[k+3]=S;v[k+4]=(R+A+A*u*f)*u;}}}
+function plan(p,lo,hi,mode,block=25){const parts=[];for(let i=0;i<p.nr;i+=mode==='whole'?p.nr:block){const end=Math.min(p.nr,i+(mode==='whole'?p.nr:block)),B=certificate(p.r[i],lo,hi);parts.push({i,end,bound:B,pass:B<=TOL/2});}return parts}
+function engine(p,mode,block=25){const cache=[],stats={exactPoints:0,reusedPoints:0,hits:0,partial:0,whole:0,rejected:0,checks:0};const size=p.nr*p.nt*5;
+function frame(a){if(!Number.isFinite(a)||Math.abs(a)>=1)throw Error('spin');const x=Math.abs(a),sign=a<0?-1:1,idx=cache.findIndex(z=>z.x===x);if(idx>=0){const z=cache.splice(idx,1)[0];cache.push(z);stats.hits++;stats.reusedPoints+=p.nr*p.nt;return {v:z.v,sign,parts:[]}}
+let parts=[];if(mode!=='exact'&&cache.length===2){let [l,h]=cache;if(l.x>h.x)[l,h]=[h,l];if(l.x<x&&x<h.x){parts=plan(p,l.x,h.x,mode,block);stats.checks+=parts.length;const count=parts.filter(b=>b.pass).reduce((n,b)=>n+(b.end-b.i)*p.nt,0);if(count){const v=new Float64Array(size),w=(x-l.x)/(h.x-l.x),u=l.v,z=h.v;for(const b of parts){if(b.pass){for(let k=b.i*p.nt*5,end=b.end*p.nt*5;k<end;k+=5){v[k]=u[k]+w*(z[k]-u[k]);v[k+1]=u[k+1]+w*(z[k+1]-u[k+1]);v[k+2]=u[k+2]+w*(z[k+2]-u[k+2]);v[k+3]=u[k+3]+w*(z[k+3]-u[k+3]);v[k+4]=u[k+4]+w*(z[k+4]-u[k+4]);}}else exact(p,x,v,b.i,b.end)}stats.reusedPoints+=count;stats.exactPoints+=p.nr*p.nt-count;if(count===p.nr*p.nt)stats.whole++;else stats.partial++;return {v,sign,parts}}stats.rejected++}}
+const v=new Float64Array(size);exact(p,x,v,0,p.nr);stats.exactPoints+=p.nr*p.nt;if(cache.length===2)cache.shift();cache.push({x,v});return {v,sign,parts:[]}}
+return {frame,stats,keys:()=>cache.map(c=>c.x)}}
+function workloads(){const bracket=(lo,hi)=>[lo,hi,...Array.from({length:10},(_,i)=>(i%2?-1:1)*(lo+(hi-lo)*(i+1)/11))];return {high:bracket(.94,.9401),mixed:bracket(.1,.103),abrupt:Array.from({length:12},(_,i)=>.998*Math.sin(i*2.39996323)),repeat:Array.from({length:12},(_,i)=>[.3,-.3,.9,-.9][i%4])}}
+module.exports={setup,exact,plan,engine,workloads,TOL,direct};
