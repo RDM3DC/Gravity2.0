@@ -1,0 +1,15 @@
+test_accept (test_tracking.Checks.test_accept) ... ok
+test_determinism (test_tracking.Checks.test_determinism) ... ok
+test_linearity (test_tracking.Checks.test_linearity) ... ok
+test_noiseless (test_tracking.Checks.test_noiseless) ... ok
+test_predict (test_tracking.Checks.test_predict) ... ok
+test_predict_bounds (test_tracking.Checks.test_predict_bounds) ... ok
+test_receipt (test_tracking.Checks.test_receipt) ... ok
+test_rollback (test_tracking.Checks.test_rollback) ... ok
+test_split (test_tracking.Checks.test_split) ... ok
+test_trajectory (test_tracking.Checks.test_trajectory) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.536s
+
+OK

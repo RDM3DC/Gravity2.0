@@ -1,0 +1,2 @@
+PASS: in-memory viewer, truth, family, method, frame, play, pause and rotation
+Direct file launching not tested.
