@@ -16,7 +16,7 @@ function integral(p,w,eta,L=1000,h=.01){
 }
 function physical(L,T,cs,v){
  const factor=T*1e9*YEAR*1000/(L*KPC),p=cs*factor,w=v*factor;
- return {L_kpc:L,T_Gyr:T,cs_km_s:cs,v_km_s:v,p,w,static:1/(1+p),parallel:response(p,w),half_static_max_cs:1/factor,half_dynamic_orientation_fraction:w===0?1:Math.min(1,Math.sqrt(p*p+3)/w)};
+ return {L_kpc:L,T_Gyr:T,cs_km_s:cs,v_km_s:v,p,w,static:1/(1+p),parallel:response(p,w),half_static_max_cs:1/factor,half_dynamic_orientation_fraction:w===0?(p<=1?1:0):Math.max(0,Math.min(w,Math.sqrt(p*p+3))-Math.sqrt(Math.max(0,p*p-1)))/w};
 }
 function run(){
  const checks=[];function check(name,ok){checks.push({name,pass:!!ok});if(!ok)throw Error(name)}
@@ -34,6 +34,7 @@ function run(){
  // Preserve the failed original check; refine without changing its threshold.
  check('refined quadrature spacing .01 to .005',differences[2]<1e-8);
  check('frozen free modes positive and subluminal',[.001,.1,1].every(c=>c>0&&c<=1&&[0,1,10].every(k=>[0,1,10].every(l=>c*c*k*k+l*l>=0))));
+ check('angular fraction beyond static-half region',physical(10,1,C,300).half_dynamic_orientation_fraction===0&&physical(54,1,50,300).half_dynamic_orientation_fraction>0);
  const cases=[];for(let L of [10,54,100])for(let T of [.0007943282347242813,.1,1])for(let cs of [C,10,50,100])cases.push(physical(L,T,cs,300));
  check('selected scale and time included',cases.some(r=>r.L_kpc===54&&r.T_Gyr===.0007943282347242813));
  check('1 Gyr 10 kpc half static speed limit',physical(10,1,1,300).half_static_max_cs<10);

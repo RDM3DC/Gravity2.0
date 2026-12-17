@@ -37,6 +37,10 @@
       "pass": true
     },
     {
+      "name": "angular fraction beyond static-half region",
+      "pass": true
+    },
+    {
       "name": "selected scale and time included",
       "pass": true
     },
@@ -440,7 +444,7 @@
         "phase": 0
       },
       "half_static_max_cs": 12309.674753286212,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 10,
@@ -508,7 +512,7 @@
         "phase": 0
       },
       "half_static_max_cs": 97.7792221680789,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 10,
@@ -559,7 +563,7 @@
         "phase": 1.2379557986489569
       },
       "half_static_max_cs": 97.7792221680789,
-      "half_dynamic_orientation_fraction": 0.6555941229431482
+      "half_dynamic_orientation_fraction": 0.5857352404087871
     },
     {
       "L_kpc": 10,
@@ -576,7 +580,7 @@
         "phase": 0
       },
       "half_static_max_cs": 9.777922216807891,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 10,
@@ -593,7 +597,7 @@
         "phase": 1.5381966835628715
       },
       "half_static_max_cs": 9.777922216807891,
-      "half_dynamic_orientation_fraction": 0.06555941229431482
+      "half_dynamic_orientation_fraction": 0.058573524040878705
     },
     {
       "L_kpc": 10,
@@ -610,7 +614,7 @@
         "phase": 1.5377529480954262
       },
       "half_static_max_cs": 9.777922216807891,
-      "half_dynamic_orientation_fraction": 0.1759679039116015
+      "half_dynamic_orientation_fraction": 0.012519229088719684
     },
     {
       "L_kpc": 10,
@@ -627,7 +631,7 @@
         "phase": 1.5362399129726378
       },
       "half_static_max_cs": 9.777922216807891,
-      "half_dynamic_orientation_fraction": 0.3380799262606048
+      "half_dynamic_orientation_fraction": 0.006343882643560528
     },
     {
       "L_kpc": 54,
@@ -644,7 +648,7 @@
         "phase": 0
       },
       "half_static_max_cs": 66472.24366774556,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 54,
@@ -712,7 +716,7 @@
         "phase": 0
       },
       "half_static_max_cs": 528.0077997076262,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 54,
@@ -780,7 +784,7 @@
         "phase": 0
       },
       "half_static_max_cs": 52.80077997076262,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 54,
@@ -831,7 +835,7 @@
         "phase": 1.3862416619728544
       },
       "half_static_max_cs": 52.80077997076262,
-      "half_dynamic_orientation_fraction": 0.45170992531543286
+      "half_dynamic_orientation_fraction": 0.16863008509600508
     },
     {
       "L_kpc": 100,
@@ -848,7 +852,7 @@
         "phase": 0
       },
       "half_static_max_cs": 123096.74753286215,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 100,
@@ -916,7 +920,7 @@
         "phase": 0
       },
       "half_static_max_cs": 977.7922216807893,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 100,
@@ -984,7 +988,7 @@
         "phase": 0
       },
       "half_static_max_cs": 97.77922216807892,
-      "half_dynamic_orientation_fraction": 1
+      "half_dynamic_orientation_fraction": 0
     },
     {
       "L_kpc": 100,
@@ -1035,7 +1039,7 @@
         "phase": 1.2379557986489569
       },
       "half_static_max_cs": 97.77922216807892,
-      "half_dynamic_orientation_fraction": 0.6555941229431482
+      "half_dynamic_orientation_fraction": 0.5857352404087875
     }
   ],
   "refinement": [
