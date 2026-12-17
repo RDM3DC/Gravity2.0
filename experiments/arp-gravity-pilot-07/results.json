@@ -1,0 +1,717 @@
+{
+  "results": {
+    "checks": [
+      {
+        "name": "1005 isotropic DEC stress cases",
+        "pass": true
+      },
+      {
+        "name": "cold limit and vacuum-pressure control",
+        "pass": true
+      },
+      {
+        "name": "stiff-fluid bound saturation",
+        "pass": true
+      },
+      {
+        "name": "six tables, two fixed mass-to-light settings",
+        "pass": true
+      },
+      {
+        "name": "capped toy fails on majority of outer points",
+        "pass": true
+      },
+      {
+        "name": "capped toy remains inadequate with higher stellar mass",
+        "pass": true
+      },
+      {
+        "name": "20 projected Plummer lens integrals",
+        "pass": true
+      },
+      {
+        "name": "proportional cold lens scales with mass",
+        "pass": true
+      },
+      {
+        "name": "conformal direct contribution cancels",
+        "pass": true
+      },
+      {
+        "name": "velocity boost is smaller than force boost",
+        "pass": true
+      }
+    ],
+    "ratio": 0.011235955056179775,
+    "coldForceCap": 0.011235955056179775,
+    "DECActiveCap": 0.02247191011235955,
+    "coldSpeedCap": 0.005602284730986451,
+    "DECSpeedCap": 0.011173531156922545,
+    "counts": {
+      "fluid": 1005,
+      "lens": 20
+    },
+    "fits": [
+      {
+        "ml": 0.5,
+        "bulge": 0.7,
+        "rows": [
+          {
+            "name": "DDO154",
+            "all": {
+              "n": 12,
+              "aboveCold2sigma": 12,
+              "aboveCap2sigma": 12,
+              "chiBaryon": 70395.93204834746,
+              "chiCold": 69853.97401768778,
+              "optimisticChiFloor": 69317.11393155248,
+              "chiRAR": 1069.087670917462
+            },
+            "outer": {
+              "n": 3,
+              "aboveCold2sigma": 3,
+              "aboveCap2sigma": 3,
+              "chiBaryon": 4999.4332532493945,
+              "chiCold": 4967.768385495248,
+              "optimisticChiFloor": 4936.378745427931,
+              "chiRAR": 46.933161585197105
+            },
+            "last": {
+              "r": 5.92,
+              "v": 45.5,
+              "e": 1.3,
+              "vb": 16.25433480644471,
+              "requiredEnhancement": 6.835818918303094,
+              "excessToCap": 304.19394186448767,
+              "conditionalLensingToEqualPotentialProxy": 0.12905300206646056
+            }
+          },
+          {
+            "name": "NGC2403",
+            "all": {
+              "n": 73,
+              "aboveCold2sigma": 73,
+              "aboveCap2sigma": 73,
+              "chiBaryon": 319317.3362433957,
+              "chiCold": 315216.89916174137,
+              "optimisticChiFloor": 311167.52654914215,
+              "chiRAR": 5521.548469795591
+            },
+            "outer": {
+              "n": 21,
+              "aboveCold2sigma": 21,
+              "aboveCap2sigma": 21,
+              "chiBaryon": 140241.1070591446,
+              "chiCold": 138754.9772008445,
+              "optimisticChiFloor": 137285.03616498728,
+              "chiRAR": 957.0846059795589
+            },
+            "last": {
+              "r": 20.87,
+              "v": 134,
+              "e": 3.12,
+              "vb": 51.44159163556275,
+              "requiredEnhancement": 5.785483547044638,
+              "excessToCap": 257.4540178434864,
+              "conditionalLensingToEqualPotentialProxy": 0.14902931354046467
+            }
+          },
+          {
+            "name": "NGC3198",
+            "all": {
+              "n": 43,
+              "aboveCold2sigma": 37,
+              "aboveCap2sigma": 37,
+              "chiBaryon": 32639.323228439484,
+              "chiCold": 32155.409600466122,
+              "optimisticChiFloor": 31677.389711856988,
+              "chiRAR": 576.5882210681301
+            },
+            "outer": {
+              "n": 12,
+              "aboveCold2sigma": 12,
+              "aboveCap2sigma": 12,
+              "chiBaryon": 17075.53558288762,
+              "chiCold": 16907.97706067343,
+              "optimisticChiFloor": 16742.172922169488,
+              "chiRAR": 521.8359436427427
+            },
+            "last": {
+              "r": 44.08,
+              "v": 149,
+              "e": 3,
+              "vb": 64.71316751635636,
+              "requiredEnhancement": 4.301359077101702,
+              "excessToCap": 191.41047893102572,
+              "conditionalLensingToEqualPotentialProxy": 0.19075032276610682
+            }
+          },
+          {
+            "name": "DDO168",
+            "all": {
+              "n": 10,
+              "aboveCold2sigma": 9,
+              "aboveCap2sigma": 9,
+              "chiBaryon": 1608.6461733431659,
+              "chiCold": 1588.2320301748387,
+              "optimisticChiFloor": 1568.0842298839896,
+              "chiRAR": 300.5862983605966
+            },
+            "outer": {
+              "n": 3,
+              "aboveCold2sigma": 3,
+              "aboveCap2sigma": 3,
+              "chiBaryon": 406.81060207250437,
+              "chiCold": 402.70003246539915,
+              "optimisticChiFloor": 398.6329644766674,
+              "chiRAR": 8.91143418146239
+            },
+            "last": {
+              "r": 4.12,
+              "v": 52,
+              "e": 2.7,
+              "vb": 25.51658382307475,
+              "requiredEnhancement": 3.1529970885248035,
+              "excessToCap": 140.30837043935375,
+              "conditionalLensingToEqualPotentialProxy": 0.2434954644804202
+            }
+          },
+          {
+            "name": "NGC6503",
+            "all": {
+              "n": 31,
+              "aboveCold2sigma": 31,
+              "aboveCap2sigma": 31,
+              "chiBaryon": 51579.255448474185,
+              "chiCold": 51034.82157428279,
+              "optimisticChiFloor": 50496.70485526515,
+              "chiRAR": 87.03070828132043
+            },
+            "outer": {
+              "n": 9,
+              "aboveCold2sigma": 9,
+              "aboveCap2sigma": 9,
+              "chiBaryon": 7873.605308944023,
+              "chiCold": 7813.682089503013,
+              "optimisticChiFloor": 7754.318846081541,
+              "chiRAR": 7.992418839669602
+            },
+            "last": {
+              "r": 23.5,
+              "v": 115,
+              "e": 10,
+              "vb": 42.8770760430326,
+              "requiredEnhancement": 6.19358463883296,
+              "excessToCap": 275.61451642806674,
+              "conditionalLensingToEqualPotentialProxy": 0.14057469340073492
+            }
+          },
+          {
+            "name": "NGC2903",
+            "all": {
+              "n": 34,
+              "aboveCold2sigma": 25,
+              "aboveCap2sigma": 25,
+              "chiBaryon": 25037.446570100594,
+              "chiCold": 24422.56981531157,
+              "optimisticChiFloor": 23559.17428689384,
+              "chiRAR": 428.5390340743777
+            },
+            "outer": {
+              "n": 10,
+              "aboveCold2sigma": 10,
+              "aboveCap2sigma": 10,
+              "chiBaryon": 6184.738156648468,
+              "chiCold": 6101.903916565391,
+              "optimisticChiFloor": 6020.087156334598,
+              "chiRAR": 9.725888680534698
+            },
+            "last": {
+              "r": 24.96,
+              "v": 180,
+              "e": 8,
+              "vb": 90.00462238129772,
+              "requiredEnhancement": 2.9995891533141963,
+              "excessToCap": 133.48171732248173,
+              "conditionalLensingToEqualPotentialProxy": 0.2528349578651685
+            }
+          }
+        ],
+        "all": {
+          "n": 203,
+          "aboveCold2sigma": 187,
+          "aboveCap2sigma": 187,
+          "chiBaryon": 500577.9397121006,
+          "chiCold": 494271.90619966446,
+          "optimisticChiFloor": 487785.99356459454,
+          "chiRAR": 7983.380402497478
+        },
+        "outer": {
+          "n": 58,
+          "aboveCold2sigma": 58,
+          "aboveCap2sigma": 58,
+          "chiBaryon": 176781.22996294659,
+          "chiCold": 174949.00868554696,
+          "optimisticChiFloor": 173136.62679947753,
+          "chiRAR": 1552.4834529091656
+        }
+      },
+      {
+        "ml": 0.8,
+        "bulge": 1,
+        "rows": [
+          {
+            "name": "DDO154",
+            "all": {
+              "n": 12,
+              "aboveCold2sigma": 11,
+              "aboveCap2sigma": 11,
+              "chiBaryon": 67187.43209987906,
+              "chiCold": 66641.19589374546,
+              "optimisticChiFloor": 66100.23267983051,
+              "chiRAR": 1800.446607593791
+            },
+            "outer": {
+              "n": 3,
+              "aboveCold2sigma": 3,
+              "aboveCap2sigma": 3,
+              "chiBaryon": 4873.183856724498,
+              "chiCold": 4841.221741014334,
+              "optimisticChiFloor": 4809.541030628509,
+              "chiRAR": 67.05365372170122
+            },
+            "last": {
+              "r": 5.92,
+              "v": 45.5,
+              "e": 1.3,
+              "vb": 16.612034192115065,
+              "requiredEnhancement": 6.502001741703714,
+              "excessToCap": 289.3390775058153,
+              "conditionalLensingToEqualPotentialProxy": 0.13479548390860902
+            }
+          },
+          {
+            "name": "NGC2403",
+            "all": {
+              "n": 73,
+              "aboveCold2sigma": 65,
+              "aboveCap2sigma": 62,
+              "chiBaryon": 201672.23513557445,
+              "chiCold": 198023.24281540097,
+              "optimisticChiFloor": 194435.08483328382,
+              "chiRAR": 5648.172730933826
+            },
+            "outer": {
+              "n": 21,
+              "aboveCold2sigma": 21,
+              "aboveCap2sigma": 21,
+              "chiBaryon": 106224.58653376624,
+              "chiCold": 104760.94422537992,
+              "optimisticChiFloor": 103315.72038124719,
+              "chiRAR": 707.4641219810374
+            },
+            "last": {
+              "r": 20.87,
+              "v": 134,
+              "e": 3.12,
+              "vb": 57.27311428584969,
+              "requiredEnhancement": 4.474040405990884,
+              "excessToCap": 199.09479806659434,
+              "conditionalLensingToEqualPotentialProxy": 0.1847330089031615
+            }
+          },
+          {
+            "name": "NGC3198",
+            "all": {
+              "n": 43,
+              "aboveCold2sigma": 34,
+              "aboveCap2sigma": 34,
+              "chiBaryon": 17672.09757564384,
+              "chiCold": 17313.503169224263,
+              "optimisticChiFloor": 16956.017820320227,
+              "chiRAR": 5930.7287163420015
+            },
+            "outer": {
+              "n": 12,
+              "aboveCold2sigma": 12,
+              "aboveCap2sigma": 12,
+              "chiBaryon": 12625.795257773854,
+              "chiCold": 12459.517481378074,
+              "optimisticChiFloor": 12295.276600231155,
+              "chiRAR": 2026.1602194594043
+            },
+            "last": {
+              "r": 44.08,
+              "v": 149,
+              "e": 3,
+              "vb": 72.98815739556657,
+              "requiredEnhancement": 3.167424465530112,
+              "excessToCap": 140.95038871608998,
+              "conditionalLensingToEqualPotentialProxy": 0.24265249758463153
+            }
+          },
+          {
+            "name": "DDO168",
+            "all": {
+              "n": 10,
+              "aboveCold2sigma": 8,
+              "aboveCap2sigma": 8,
+              "chiBaryon": 1382.1042981050425,
+              "chiCold": 1362.2694136204655,
+              "optimisticChiFloor": 1342.71808717658,
+              "chiRAR": 411.0246764494017
+            },
+            "outer": {
+              "n": 3,
+              "aboveCold2sigma": 3,
+              "aboveCap2sigma": 3,
+              "chiBaryon": 361.54052566559534,
+              "chiCold": 357.42128136262534,
+              "optimisticChiFloor": 353.3482932703407,
+              "chiRAR": 18.058350044055384
+            },
+            "last": {
+              "r": 4.12,
+              "v": 52,
+              "e": 2.7,
+              "vb": 27.046055534957404,
+              "requiredEnhancement": 2.6965689933980155,
+              "excessToCap": 119.9973202062117,
+              "conditionalLensingToEqualPotentialProxy": 0.2735606874542916
+            }
+          },
+          {
+            "name": "NGC6503",
+            "all": {
+              "n": 31,
+              "aboveCold2sigma": 27,
+              "aboveCap2sigma": 27,
+              "chiBaryon": 33670.377129648135,
+              "chiCold": 33171.671833959736,
+              "optimisticChiFloor": 32576.85123507892,
+              "chiRAR": 3276.4178088154763
+            },
+            "outer": {
+              "n": 9,
+              "aboveCold2sigma": 9,
+              "aboveCap2sigma": 9,
+              "chiBaryon": 6044.588666326923,
+              "chiCold": 5982.6184433759145,
+              "optimisticChiFloor": 5921.31014151001,
+              "chiRAR": 293.0843195604682
+            },
+            "last": {
+              "r": 23.5,
+              "v": 115,
+              "e": 10,
+              "vb": 50.52309254192581,
+              "requiredEnhancement": 4.18102667835804,
+              "excessToCap": 186.0556871869328,
+              "conditionalLensingToEqualPotentialProxy": 0.19518061145685098
+            }
+          },
+          {
+            "name": "NGC2903",
+            "all": {
+              "n": 34,
+              "aboveCold2sigma": 19,
+              "aboveCap2sigma": 18,
+              "chiBaryon": 7888.230995603523,
+              "chiCold": 7710.769213433976,
+              "optimisticChiFloor": 5522.6950340672865,
+              "chiRAR": 9296.496431853559
+            },
+            "outer": {
+              "n": 10,
+              "aboveCold2sigma": 10,
+              "aboveCap2sigma": 10,
+              "chiBaryon": 3131.781145648142,
+              "chiCold": 3059.147051775436,
+              "optimisticChiFloor": 2987.775624048217,
+              "chiRAR": 451.84796743636423
+            },
+            "last": {
+              "r": 24.96,
+              "v": 180,
+              "e": 8,
+              "vb": 111.31005129816444,
+              "requiredEnhancement": 1.6150274041312551,
+              "excessToCap": 71.86871948384085,
+              "conditionalLensingToEqualPotentialProxy": 0.38670185767790266
+            }
+          }
+        ],
+        "all": {
+          "n": 203,
+          "aboveCold2sigma": 164,
+          "aboveCap2sigma": 160,
+          "chiBaryon": 329472.47723445407,
+          "chiCold": 324222.6523393849,
+          "optimisticChiFloor": 316933.59968975733,
+          "chiRAR": 26363.286971988055
+        },
+        "outer": {
+          "n": 58,
+          "aboveCold2sigma": 58,
+          "aboveCap2sigma": 58,
+          "chiBaryon": 133261.47598590524,
+          "chiCold": 131460.8702242863,
+          "optimisticChiFloor": 129682.9720709354,
+          "chiRAR": 3563.668632203031
+        }
+      }
+    ],
+    "lenses": [
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 0.1,
+        "r": 0,
+        "analytic": 3.8267954838717057e-8,
+        "numeric": 3.8267954838717116e-8,
+        "arcsec": 0.00789333229027692
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 0.1,
+        "r": 0.011235955056179775,
+        "analytic": 3.86979318593768e-8,
+        "numeric": 3.869793185937686e-8,
+        "arcsec": 0.007982021417133963
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 0.1,
+        "r": 1,
+        "analytic": 7.653590967743411e-8,
+        "numeric": 7.653590967743423e-8,
+        "arcsec": 0.01578666458055384
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 0.1,
+        "r": 5,
+        "analytic": 2.2960772903230234e-7,
+        "numeric": 2.2960772903230268e-7,
+        "arcsec": 0.04735999374166152
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 1,
+        "r": 0,
+        "analytic": 3.6810828866012064e-7,
+        "numeric": 3.681082886601212e-7,
+        "arcsec": 0.07592778483839453
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 1,
+        "r": 0.011235955056179775,
+        "analytic": 3.72244336847313e-7,
+        "numeric": 3.722443368473136e-7,
+        "arcsec": 0.07678090601635403
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 1,
+        "r": 1,
+        "analytic": 7.362165773202413e-7,
+        "numeric": 7.362165773202424e-7,
+        "arcsec": 0.15185556967678907
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 1,
+        "r": 5,
+        "analytic": 0.0000022086497319607234,
+        "numeric": 0.000002208649731960727,
+        "arcsec": 0.4555667090303671
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 5,
+        "r": 0,
+        "analytic": 9.570815505163137e-7,
+        "numeric": 9.570815505163152e-7,
+        "arcsec": 0.1974122405798258
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 5,
+        "r": 0.011235955056179775,
+        "analytic": 9.67835275803014e-7,
+        "numeric": 9.678352758030154e-7,
+        "arcsec": 0.1996303556425205
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 5,
+        "r": 1,
+        "analytic": 0.0000019141631010326274,
+        "numeric": 0.0000019141631010326304,
+        "arcsec": 0.3948244811596516
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 5,
+        "r": 5,
+        "analytic": 0.000005742489303097883,
+        "numeric": 0.000005742489303097892,
+        "arcsec": 1.1844734434789548
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 10,
+        "r": 0,
+        "analytic": 7.656652404130508e-7,
+        "numeric": 7.65665240413052e-7,
+        "arcsec": 0.1579297924638606
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 10,
+        "r": 0.011235955056179775,
+        "analytic": 7.74268220642411e-7,
+        "numeric": 7.742682206424122e-7,
+        "arcsec": 0.15970428451401636
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 10,
+        "r": 1,
+        "analytic": 0.0000015313304808261016,
+        "numeric": 0.000001531330480826104,
+        "arcsec": 0.3158595849277212
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 10,
+        "r": 5,
+        "analytic": 0.000004593991442478306,
+        "numeric": 0.000004593991442478312,
+        "arcsec": 0.9475787547831638
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 30,
+        "r": 0,
+        "analytic": 3.1040482719448015e-7,
+        "numeric": 3.1040482719448063e-7,
+        "arcsec": 0.06402559153940296
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 30,
+        "r": 0.011235955056179775,
+        "analytic": 3.1389252188205855e-7,
+        "numeric": 3.1389252188205903e-7,
+        "arcsec": 0.06474498020838501
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 30,
+        "r": 1,
+        "analytic": 6.208096543889603e-7,
+        "numeric": 6.208096543889613e-7,
+        "arcsec": 0.12805118307880592
+      },
+      {
+        "M": 50000000000,
+        "a": 5,
+        "b": 30,
+        "r": 5,
+        "analytic": 0.0000018624289631668806,
+        "numeric": 0.0000018624289631668836,
+        "arcsec": 0.3841535492364177
+      }
+    ],
+    "scalar": [
+      {
+        "f": 0,
+        "phi": 1,
+        "psi": 1,
+        "weyl": 1,
+        "slip": 1
+      },
+      {
+        "f": 0.01,
+        "phi": 1.01,
+        "psi": 0.99,
+        "weyl": 1,
+        "slip": 0.9801980198019802
+      },
+      {
+        "f": 0.1,
+        "phi": 1.1,
+        "psi": 0.9,
+        "weyl": 1,
+        "slip": 0.8181818181818181
+      },
+      {
+        "f": 1,
+        "phi": 2,
+        "psi": 0,
+        "weyl": 1,
+        "slip": 0
+      },
+      {
+        "f": 3,
+        "phi": 4,
+        "psi": -2,
+        "weyl": 1,
+        "slip": -0.5
+      },
+      {
+        "f": 10,
+        "phi": 11,
+        "psi": -9,
+        "weyl": 1,
+        "slip": -0.8181818181818182
+      }
+    ]
+  },
+  "provenance": {
+    "DDO154": {
+      "sha": "11c46b8cf7e843cca9436e86977eb2472f6c1567",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/DDO154_rotmod.dat"
+    },
+    "NGC2403": {
+      "sha": "f29d9c9eede4712c7b2f6a34ab2d9c522d4e9943",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC2403_rotmod.dat"
+    },
+    "NGC3198": {
+      "sha": "8a4b4f4f8f6a7e874556596ea03ad13041ed645f",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC3198_rotmod.dat"
+    },
+    "DDO168": {
+      "sha": "96f8e76e4799cbafc3014857a2731e85e2bd5db3",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/DDO168_rotmod.dat"
+    },
+    "NGC6503": {
+      "sha": "ed80297c0610568059cd76d124d3a45336aa38c5",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC6503_rotmod.dat"
+    },
+    "NGC2903": {
+      "sha": "0035a640801ba86ae3aacab82294321b579df313",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC2903_rotmod.dat"
+    }
+  }
+}
