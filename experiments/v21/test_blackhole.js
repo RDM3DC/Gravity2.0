@@ -1,0 +1,13 @@
+const {field,ray,C}=require('./blackhole');const test=require('node:test'),assert=require('node:assert/strict');const close=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t*Math.max(Math.abs(b),1e-100),`${a} != ${b}`);
+test('10 solar mass horizon',()=>close(field(10,2).R/1000,29.533393820668785,1e-6));
+test('clock at twice horizon',()=>close(field(10,2).rate,Math.SQRT1_2));
+test('static domain',()=>assert.throws(()=>field(1,1)));
+test('weak field limit',()=>close(field(10,1e5).rate,field(10,1e5).weak,1e-10));
+test('redshift relation',()=>close((1+field(10,1.01).redshift)*field(10,1.01).rate,1));
+test('curvature horizon limit',()=>{let a=field(10,1.000001);close(a.K*a.R**4,12,1e-5)});
+test('mass scaling',()=>{let a=field(10,2),b=field(100,2);close(a.tide/b.tide,100);close(a.K/b.K,1e4);close(b.fall/a.fall,10)});
+test('proper acceleration exceeds Newtonian',()=>{let a=field(10,2);close(a.accel/(C*C/(8*a.R)),Math.SQRT2)});
+test('ray below threshold captured',()=>assert.equal(ray(2.59).status,'captured'));
+test('ray above threshold escapes',()=>assert.equal(ray(2.61).status,'escaped'));
+test('null orbit first integral',()=>assert.ok(ray(2.61).err<1e-10));
+test('weak deflection',()=>close(ray(1000,.00002).deflection,2/1000,.02));

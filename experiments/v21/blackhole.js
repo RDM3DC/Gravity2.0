@@ -1,0 +1,4 @@
+const G=6.67430e-11,C=299792458,MS=1.98847e30;
+function field(m,x){if(!(m>0&&x>1))throw Error('static observer requires r > Rs');let R=2*G*m*MS/C**2,r=R*x,f=1-1/x;return {R,r,rate:Math.sqrt(f),weak:1-1/(2*x),redshift:1/Math.sqrt(f)-1,accel:C*C/(2*R*x*x*Math.sqrt(f)),tide:C*C/(R*R*x**3),K:12/(R**4*x**6),fall:2*R/(3*C)};}
+function ray(b,h=.001){let u=0,v=1/b,phi=0,pts=[],status='unresolved',err=0;const a=u=>1.5*u*u-u;for(let i=0;i<Math.ceil(30/h);i++){if(u>0&&u<1&&1/u<25&&i%8===0)pts.push([-Math.cos(phi)/u,Math.sin(phi)/u]);let k1=v,l1=a(u),k2=v+h*l1/2,l2=a(u+h*k1/2),k3=v+h*l2/2,l3=a(u+h*k2/2),k4=v+h*l3,l4=a(u+h*k3);u+=h*(k1+2*k2+2*k3+k4)/6;v+=h*(l1+2*l2+2*l3+l4)/6;phi+=h;err=Math.max(err,Math.abs(v*v+u*u-u*u*u-1/b**2));if(u>=1){status='captured';break}if(u<=0&&v<0){status='escaped';break}}return {pts,status,deflection:status==='escaped'?phi-Math.PI:null,err};}
+if(typeof module!=='undefined')module.exports={field,ray,G,C,MS};
