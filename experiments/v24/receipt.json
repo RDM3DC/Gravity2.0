@@ -1,0 +1,71 @@
+{
+  "node": "22.16.0",
+  "tests": {
+    "passed": 11,
+    "total": 11
+  },
+  "points": 1536,
+  "frames_per_workload": 120,
+  "metric_comparisons": 2949120,
+  "max_scaled_error": 1.3926948662293074e-8,
+  "tolerance": 1e-7,
+  "arms": [
+    "direct",
+    "spatial",
+    "lru",
+    "gated"
+  ],
+  "median_ms": {
+    "repeat": [
+      25.280244,
+      13.827437,
+      9.301282,
+      9.321686
+    ],
+    "bracket": [
+      21.661342,
+      12.20046,
+      12.274958,
+      17.619946
+    ],
+    "drift": [
+      23.347216,
+      12.54087,
+      13.042521,
+      12.655399
+    ],
+    "abrupt": [
+      24.647011,
+      13.837893,
+      12.594889,
+      15.639777
+    ]
+  },
+  "gated": {
+    "repeat": {
+      "exact": 2,
+      "hits": 118,
+      "accepted": 0,
+      "rejected": 0
+    },
+    "bracket": {
+      "exact": 2,
+      "hits": 0,
+      "accepted": 118,
+      "rejected": 0
+    },
+    "drift": {
+      "exact": 120,
+      "hits": 0,
+      "accepted": 0,
+      "rejected": 0
+    },
+    "abrupt": {
+      "exact": 120,
+      "hits": 0,
+      "accepted": 0,
+      "rejected": 31
+    }
+  },
+  "note": "Transcribed summary of executed local benchmark; full per-run timing and frame traces in downloadable archive or regenerate with benchmark.js."
+}
