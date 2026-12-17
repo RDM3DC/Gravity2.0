@@ -1,0 +1,15 @@
+const {field,horizon,photon,isco,orbit,readout}=require('./kerr');const test=require('node:test'),assert=require('node:assert/strict');const near=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} vs ${b}`);
+test('Schwarzschild lapse',()=>near(field(0,7.848).alpha,Math.sqrt(1-2/7.848)));
+test('Schwarzschild spatial identity',()=>field(0,7.848,.7).relative.forEach(x=>near(x,0)));
+test('Schwarzschild orbits',()=>{near(photon(0),3);near(isco(0),6)});
+test('horizon root',()=>{let a=.9,r=horizon(a);near(r*r-2*r+a*a,0)});
+test('domain',()=>{assert.throws(()=>field(.9,1));assert.throws(()=>horizon(1));assert.throws(()=>field(.9,3,0))});
+test('ergosphere static forbidden',()=>{let f=field(.9,1.8);assert.equal(f.staticRate,null);assert.ok(f.alpha>0);assert.ok(f.nullMinus>0);assert.equal(f.relative,null)});
+test('null cone quadratic',()=>{let f=field(.9,7.848,.8);for(let w of [f.nullPlus,f.nullMinus])near(f.tt-2*f.omega*f.phi*w+f.phi*w*w,0)});
+test('spin parity',()=>{let a=field(.9,7.848,.8),b=field(-.9,7.848,.8);near(a.omega,-b.omega);near(a.alpha,b.alpha);a.relative.forEach((v,i)=>near(v,b.relative[i]));near(a.nullPlus,-b.nullMinus)});
+test('relative metric recovery',()=>{let r=7.848,t=.8,f=field(.9,r,t),g=[1/(1-2/r),r*r,r*r*Math.sin(t)**2],h=[f.S/f.D,f.S,f.phi];g.forEach((v,i)=>near(v*Math.exp(2*f.relative[i]),h[i]))});
+test('relative volume',()=>{let r=7.848,t=.8,f=field(.9,r,t);near(Math.exp(f.relative.reduce((a,b)=>a+b,0)),Math.sqrt((f.S/f.D*f.S*f.phi)/(r**4*Math.sin(t)**2/(1-2/r))))});
+test('photon orbit radial condition',()=>{for(let d of [-1,1]){let a=.9,r=photon(a,d);near(r*r-3*r+2*d*a*Math.sqrt(r),0);let f=field(a,r);near(orbit(a,r,d),d===1?f.nullPlus:f.nullMinus)}});
+test('ISCO radial stability condition',()=>{for(let d of [-1,1]){let a=.9,r=isco(a,d);near(r*r-6*r+8*d*a*Math.sqrt(r)-3*a*a,0)}});
+test('frame drag horizon limit',()=>{let a=.9,h=horizon(a);near(field(a,h+1e-8).omega,a/(2*h),1e-8)});
+test('mass scaling and directional ring time',()=>{let a=readout(.9,7.848,6.5e9),b=readout(.9,7.848,10);near(a.dragPeriod/b.dragPeriod,6.5e8);assert.ok(a.ringPlus<a.ringMinus);near(readout(0,7.848,10).ringPlus,readout(0,7.848,10).ringMinus)});
