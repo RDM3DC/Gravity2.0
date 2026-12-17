@@ -1,0 +1,222 @@
+{
+  "results": {
+    "fits": {
+      "screened": {
+        "a": 1.9261180026156824e-10,
+        "chi": 10714.130474450229
+      },
+      "simple": {
+        "a": 1.363878180579141e-10,
+        "chi": 5511.273064300433
+      },
+      "rar": {
+        "a": 1.3799920506984195e-10,
+        "chi": 5635.495463520659
+      }
+    },
+    "galaxies": [
+      {
+        "name": "DDO154",
+        "group": "train",
+        "n": 12,
+        "nOuter": 3,
+        "chi": {
+          "screened": 5070.104776864791,
+          "simple": 2190.1117595780697,
+          "rar": 2294.573174631356
+        },
+        "outerChi": {
+          "screened": 304.5309407077579,
+          "simple": 107.63940251278198,
+          "rar": 113.92726063376035,
+          "nfw": 72.54593060606634
+        },
+        "halo": {
+          "rs": 32.68061826165532,
+          "vs": 186.69970691947216,
+          "chi": 68.13972210429374
+        }
+      },
+      {
+        "name": "NGC2403",
+        "group": "train",
+        "n": 73,
+        "nOuter": 21,
+        "chi": {
+          "screened": 3804.7808372546206,
+          "simple": 2098.7015024350076,
+          "rar": 2111.336508184222
+        },
+        "outerChi": {
+          "screened": 10.088642606696856,
+          "simple": 137.10015227002523,
+          "rar": 119.80067660695795,
+          "nfw": 515.4730938161482
+        },
+        "halo": {
+          "rs": 13.142115937866505,
+          "vs": 271.3950156290108,
+          "chi": 501.5761140501998
+        }
+      },
+      {
+        "name": "NGC3198",
+        "group": "train",
+        "n": 43,
+        "nOuter": 12,
+        "chi": {
+          "screened": 1839.2448603308235,
+          "simple": 1222.459802287357,
+          "rar": 1229.5857807050859
+        },
+        "outerChi": {
+          "screened": 1736.5976470523692,
+          "simple": 942.9778468208077,
+          "rar": 976.5190779080929,
+          "nfw": 213.1735936306672
+        },
+        "halo": {
+          "rs": 20.902039416172304,
+          "vs": 308.4871712213253,
+          "chi": 27.292690197053048
+        }
+      },
+      {
+        "name": "DDO168",
+        "group": "holdout",
+        "n": 10,
+        "nOuter": 3,
+        "chi": {
+          "screened": 447.3850599732133,
+          "simple": 387.73909441075386,
+          "rar": 391.3585460212771
+        },
+        "outerChi": {
+          "screened": 30.554635107010284,
+          "simple": 16.734981554965213,
+          "rar": 17.340898636006457,
+          "nfw": 4.559885298826407
+        },
+        "halo": {
+          "rs": 499.9999999870968,
+          "vs": 780.2822956778764,
+          "chi": 81.2504140582466
+        }
+      },
+      {
+        "name": "NGC6503",
+        "group": "holdout",
+        "n": 31,
+        "nOuter": 9,
+        "chi": {
+          "screened": 721.4225630337035,
+          "simple": 313.0948674521765,
+          "rar": 314.3770157680822
+        },
+        "outerChi": {
+          "screened": 211.08688306674526,
+          "simple": 52.86018911991073,
+          "rar": 57.89650196476325,
+          "nfw": 2.596841487913788
+        },
+        "halo": {
+          "rs": 10.113628615056035,
+          "vs": 227.15865501442204,
+          "chi": 53.649193562876505
+        }
+      },
+      {
+        "name": "NGC2903",
+        "group": "holdout",
+        "n": 34,
+        "nOuter": 10,
+        "chi": {
+          "screened": 1049.5208724772674,
+          "simple": 641.6278285051959,
+          "rar": 487.4400830646526
+        },
+        "outerChi": {
+          "screened": 20.39754543840412,
+          "simple": 11.963581524930333,
+          "rar": 12.559473526630066,
+          "nfw": 435.6148947325704
+        },
+        "halo": {
+          "rs": 53.98528016567448,
+          "vs": 509.5309337723451,
+          "chi": 379.44425605794595
+        }
+      }
+    ],
+    "totals": {
+      "train": {
+        "n": 128,
+        "nOuter": 36,
+        "chi": {
+          "screened": 10714.130474450236,
+          "simple": 5511.273064300434,
+          "rar": 5635.495463520664
+        },
+        "outerChi": {
+          "screened": 2051.217230366824,
+          "simple": 1187.717401603615,
+          "rar": 1210.2470151488112,
+          "nfw": 801.1926180528817
+        }
+      },
+      "holdout": {
+        "n": 75,
+        "nOuter": 22,
+        "chi": {
+          "screened": 2218.3284954841843,
+          "simple": 1342.4617903681265,
+          "rar": 1193.1756448540118
+        },
+        "outerChi": {
+          "screened": 262.0390636121597,
+          "simple": 81.55875219980628,
+          "rar": 87.79687412739979,
+          "nfw": 442.7716215193106
+        }
+      }
+    },
+    "solar": {
+      "at1AU": 2.637449602332741e-16,
+      "atSaturn": 2.221499429201356e-12
+    },
+    "conditionalFlatLensingArcsec": 0.5767977883672168
+  },
+  "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "provenance": {
+    "DDO154": {
+      "sha": "11c46b8cf7e843cca9436e86977eb2472f6c1567",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/DDO154_rotmod.dat"
+    },
+    "NGC2403": {
+      "sha": "f29d9c9eede4712c7b2f6a34ab2d9c522d4e9943",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC2403_rotmod.dat"
+    },
+    "NGC3198": {
+      "sha": "8a4b4f4f8f6a7e874556596ea03ad13041ed645f",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC3198_rotmod.dat"
+    },
+    "DDO168": {
+      "sha": "96f8e76e4799cbafc3014857a2731e85e2bd5db3",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/DDO168_rotmod.dat"
+    },
+    "NGC6503": {
+      "sha": "ed80297c0610568059cd76d124d3a45336aa38c5",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC6503_rotmod.dat"
+    },
+    "NGC2903": {
+      "sha": "0035a640801ba86ae3aacab82294321b579df313",
+      "url": "https://github.com/carsondowns-cte/Rotmod_LTG/blob/main/NGC2903_rotmod.dat"
+    }
+  }
+}
