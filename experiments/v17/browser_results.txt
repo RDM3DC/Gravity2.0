@@ -1,0 +1,2 @@
+Direct file navigation: blocked by administrator; not verified.
+PASS: in-memory HTML load, 8 modes populated, reveal, mode change, drag, reset, sensor toggle; no page errors

@@ -1,0 +1,15 @@
+test_clock (test_tomography.Checks.test_clock) ... ok
+test_fit (test_tomography.Checks.test_fit) ... ok
+test_gravity_derivative (test_tomography.Checks.test_gravity_derivative) ... ok
+test_integral (test_tomography.Checks.test_integral) ... ok
+test_linear (test_tomography.Checks.test_linear) ... ok
+test_refine (test_tomography.Checks.test_refine) ... ok
+test_shell_nonuniqueness (test_tomography.Checks.test_shell_nonuniqueness) ... ok
+test_split (test_tomography.Checks.test_split) ... ok
+test_tidal_derivative (test_tomography.Checks.test_tidal_derivative) ... ok
+test_zero (test_tomography.Checks.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK
